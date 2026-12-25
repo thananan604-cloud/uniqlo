@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNIQLO THAILAND | รายการสินค้า</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans Thai -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans Thai"', 'sans-serif'],
+                    },
+                    colors: {
+                        uniqlo: {
+                            red: '#FF0000',
+                            dark: '#1A1A1A',
+                            gray: '#F4F4F4',
+                            border: '#E5E5E5',
+                            textMuted: '#666666'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Noto Sans Thai', sans-serif;
+            background-color: #FFFFFF;
+            color: #1A1A1A;
+            -webkit-font-smoothing: antialiased;
+        }
+        /* Custom scrollbar for minimalist look */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cccccc;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #999999;
+        }
+        /* Smooth slide-over animation */
+        .drawer-transition {
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .fade-transition {
+            transition: opacity 0.25s ease-in-out;
+        }
+        /* Hide scrollbar on horizontal filter tabs on mobile */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-white text-uniqlo-dark flex flex-col min-h-screen">
+
+    <!-- Header Section -->
+    <header class="sticky top-0 z-40 bg-white border-b border-uniqlo-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Top Bar: Logo, Search, Cart -->
+            <div class="flex items-center justify-between h-16 sm:h-20 gap-3 sm:gap-6">
+                <!-- Uniqlo Logo -->
+                <a href="#" onclick="resetFilters(event)" class="flex items-center gap-2 shrink-0 group">
+                    <div class="flex gap-0.5">
+                        <!-- Japanese Logo Block -->
+                        <div class="w-9 h-9 sm:w-11 sm:h-11 bg-uniqlo-red text-white flex flex-col items-center justify-center font-bold leading-none text-[11px] sm:text-xs tracking-tighter select-none">
+                            <span>ユニ</span>
+                            <span>クロ</span>
+                        </div>
+                        <!-- English Logo Block -->
+                        <div class="w-9 h-9 sm:w-11 sm:h-11 bg-uniqlo-red text-white flex flex-col items-center justify-center font-bold leading-none text-[10px] sm:text-[11px] tracking-widest select-none">
+                            <span>UNI</span>
+                            <span>QLO</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Search Input (Desktop & Tablet) -->
+                <div class="flex-1 max-w-2xl relative hidden sm:block">
+                    <input 
+                        type="text" 
+                        id="searchInputDesktop"
+                        placeholder="ค้นหาชื่อสินค้า เช่น AIRism, ลินิน, ยีนส์, เสื้อกันหนาว..."
+                        class="w-full bg-uniqlo-gray border border-transparent focus:border-uniqlo-dark focus:bg-white rounded-full py-2.5 pl-11 pr-10 text-sm transition-all outline-none"
+                    >
+                    <svg class="w-5 h-5 text-gray-500 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                    <button id="clearSearchDesktop" class="hidden absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-black">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    </button>
+                </div>
+
+                <!-- Right Actions: Cart Icon -->
+                <div class="flex items-center gap-3">
+                    <button onclick="openCart()" class="relative flex items-center gap-2 p-2.5 hover:bg-uniqlo-gray rounded-full transition-colors" aria-label="เปิดตะกร้าสินค้า">
+                        <svg class="w-6 h-6 text-uniqlo-dark" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                        </svg>
+                        <span class="hidden md:inline text-sm font-medium">ตะกร้าสินค้า</span>
+                        <span id="cartBadge" class="absolute top-1 right-1 md:top-1.5 md:right-1 bg-uniqlo-red text-white text-[11px] font-bold min-w-[18px] h-[18px] px-1 rounded-full flex items-center justify-center transform scale-0 transition-transform duration-200">0</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Search Input -->
+            <div class="pb-3 sm:hidden relative">
+                <input 
+                    type="text" 
+                    id="searchInputMobile"
+                    placeholder="ค้นหาสินค้า Uniqlo..."
+                    class="w-full bg-uniqlo-gray border border-transparent focus:border-uniqlo-dark focus:bg-white rounded-full py-2 pl-10 pr-9 text-sm transition-all outline-none"
+                >
+                <svg class="w-4 h-4 text-gray-500 absolute left-3.5 top-[18px] -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                </svg>
+                <button id="clearSearchMobile" class="hidden absolute right-3.5 top-[18px] -translate-y-1/2 text-gray-400">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+
+            <!-- Category Filter Tabs -->
+            <nav class="flex items-center gap-1 sm:gap-2 overflow-x-auto no-scrollbar pb-0 -mx-4 px-4 sm:mx-0 sm:px-0 border-t border-gray-100">
+                <button data-category="ทั้งหมด" class="category-btn active whitespace-nowrap px-4 py-3 text-sm font-medium border-b-2 border-uniqlo-dark text-uniqlo-dark transition-colors">
+                    ทั้งหมด
+                </button>
+                <button data-category="เสื้อผ้าผู้ชาย" class="category-btn whitespace-nowrap px-4 py-3 text-sm font-medium border-b-2 border-transparent text-gray-500 hover:text-uniqlo-dark transition-colors">
+                    เสื้อผ้าผู้ชาย
+                </button>
+                <button data-category="เสื้อผ้าผู้หญิง" class="category-btn whitespace-nowrap px-4 py-3 text-sm font-medium border-b-2 border-transparent text-gray-500 hover:text-uniqlo-dark transition-colors">
+                    เสื้อผ้าผู้หญิง
+                </button>
+                <button data-category="เสื้อผ้าเด็ก" class="category-btn whitespace-nowrap px-4 py-3 text-sm font-medium border-b-2 border-transparent text-gray-500 hover:text-uniqlo-dark transition-colors">
+                    เสื้อผ้าเด็ก
+                </button>
+                <button data-category="แอ็กเซสซอรี" class="category-btn whitespace-nowrap px-4 py-3 text-sm font-medium border-b-2 border-transparent text-gray-500 hover:text-uniqlo-dark transition-colors">
+                    แอ็กเซสซอรี
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+        <!-- Results Header -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-uniqlo-border mb-6">
+            <div>
+                <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-uniqlo-dark" id="currentCategoryTitle">รายการสินค้าทั้งหมด</h1>
+                <p class="text-xs sm:text-sm text-uniqlo-textMuted mt-0.5">คอลเลกชัน LifeWear สไตล์มินิมอล สวมใส่สบายทุกวัน</p>
+            </div>
+            <div class="flex items-center gap-2 text-sm text-uniqlo-textMuted bg-uniqlo-gray px-3.5 py-1.5 rounded-full self-start sm:self-auto">
+                <span>พบสินค้า</span>
+                <span id="productCount" class="font-bold text-uniqlo-dark">20</span>
+                <span>รายการ</span>
+            </div>
+        </div>
+
+        <!-- Product List Container (List View) -->
+        <div id="productList" class="flex flex-col divide-y divide-uniqlo-border border-b border-uniqlo-border">
+            <!-- Products will be injected here via JavaScript -->
+        </div>
+
+        <!-- Empty Search State -->
+        <div id="emptyState" class="hidden py-20 text-center">
+            <div class="w-16 h-16 bg-uniqlo-gray rounded-full flex items-center justify-center mx-auto mb-4 text-gray-400">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                </svg>
+            </div>
+            <h3 class="text-lg font-semibold text-uniqlo-dark">ไม่พบสินค้าที่ตรงกับการค้นหา</h3>
+            <p class="text-sm text-uniqlo-textMuted mt-1 mb-6">ลองเปลี่ยนคำค้นหา หรือเลือกดูจากหมวดหมู่อื่น</p>
+            <button onclick="resetFilters()" class="px-6 py-2.5 bg-uniqlo-dark text-white text-sm font-medium rounded-full hover:bg-black transition-colors">
+                ดูสินค้าทั้งหมด (20 รายการ)
+            </button>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-uniqlo-gray border-t border-uniqlo-border mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-uniqlo-textMuted">
+            <div class="flex items-center gap-3">
+                <div class="w-6 h-6 bg-uniqlo-red text-white flex items-center justify-center font-bold text-[8px] leading-none">UQ</div>
+                <span>© UNIQLO CO., LTD. สงวนลิขสิทธิ์ (แอปพลิเคชันตัวอย่างเพื่อการศึกษาและสาธิต)</span>
+            </div>
+            <div class="flex gap-6">
+                <a href="#" class="hover:text-uniqlo-dark transition-colors">เงื่อนไขการใช้งาน</a>
+                <a href="#" class="hover:text-uniqlo-dark transition-colors">นโยบายความเป็นส่วนตัว</a>
+                <a href="#" class="hover:text-uniqlo-dark transition-colors">ติดต่อเรา</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification Container -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-uniqlo-dark text-white px-5 py-3 rounded-full shadow-xl flex items-center gap-3 text-sm font-medium pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
+        <svg class="w-5 h-5 text-green-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+        </svg>
+        <span id="toastMessage">เพิ่มสินค้าลงตะกร้าแล้ว</span>
+    </div>
+
+    <!-- Shopping Cart Drawer Overlay -->
+    <div id="cartOverlay" onclick="closeCart()" class="fixed inset-0 bg-black/40 z-50 hidden opacity-0 fade-transition"></div>
+
+    <!-- Shopping Cart Drawer -->
+    <aside id="cartDrawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl flex flex-col transform translate-x-full drawer-transition">
+        <!-- Drawer Header -->
+        <div class="flex items-center justify-between px-6 py-4 border-b border-uniqlo-border">
+            <div class="flex items-center gap-2">
+                <h2 class="text-lg font-bold">ตะกร้าสินค้า</h2>
+                <span id="cartDrawerCount" class="text-sm text-uniqlo-textMuted">(0)</span>
+            </div>
+            <button onclick="closeCart()" class="p-2 -mr-2 text-gray-500 hover:text-black rounded-full hover:bg-uniqlo-gray transition-colors" aria-label="ปิดตะกร้า">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Drawer Body (Cart Items) -->
+        <div id="cartItemsContainer" class="flex-1 overflow-y-auto px-6 py-4 divide-y divide-uniqlo-border">
+            <!-- Cart items injected here -->
+        </div>
+
+        <!-- Empty Cart State inside Drawer -->
+        <div id="cartEmptyState" class="flex-1 flex flex-col items-center justify-center px-6 text-center">
+            <div class="w-16 h-16 bg-uniqlo-gray rounded-full flex items-center justify-center mb-4 text-gray-400">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                </svg>
+            </div>
+            <p class="font-medium text-uniqlo-dark">ยังไม่มีสินค้าในตะกร้า</p>
+            <p class="text-sm text-uniqlo-textMuted mt-1 mb-6">เลือกซื้อเสื้อผ้าสไตล์ LifeWear ที่คุณชื่นชอบได้เลย</p>
+            <button onclick="closeCart()" class="px-6 py-2.5 border border-uniqlo-dark text-uniqlo-dark text-sm font-medium rounded-full hover:bg-uniqlo-dark hover:text-white transition-colors">
+                เลือกซื้อสินค้าต่อ
+            </button>
+        </div>
+
+        <!-- Drawer Footer (Summary & Checkout) -->
+        <div id="cartFooter" class="hidden border-t border-uniqlo-border px-6 py-5 bg-gray-50">
+            <div class="space-y-2 mb-4 text-sm">
+                <div class="flex justify-between text-uniqlo-textMuted">
+                    <span>ยอดรวมสินค้า</span>
+                    <span id="cartSubtotal">฿0</span>
+                </div>
+                <div class="flex justify-between text-uniqlo-textMuted">
+                    <span>ค่าจัดส่ง</span>
+                    <span id="cartShipping" class="text-green-600 font-medium">ฟรี</span>
+                </div>
+                <div class="flex justify-between text-base font-bold text-uniqlo-dark pt-2 border-t border-gray-200">
+                    <span>ยอดรวมสุทธิ</span>
+                    <span id="cartTotal">฿0</span>
+                </div>
+            </div>
+            <button onclick="checkout()" class="w-full py-3.5 bg-uniqlo-red hover:bg-red-700 text-white font-bold rounded-full transition-colors flex items-center justify-center gap-2 shadow-sm">
+                <span>ดำเนินการสั่งซื้อ</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Checkout Success Modal -->
+    <div id="checkoutModal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 text-center shadow-2xl transform transition-all">
+            <div class="w-14 h-14 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
+                </svg>
+            </div>
+            <h3 class="text-xl font-bold text-uniqlo-dark">สั่งซื้อสำเร็จ!</h3>
+            <p class="text-sm text-uniqlo-textMuted mt-2">ขอบคุณที่ช้อปปิ้งกับ UNIQLO<br>คำสั่งซื้อของคุณได้รับการบันทึกเรียบร้อยแล้ว</p>
+            <div class="mt-4 bg-uniqlo-gray rounded-xl p-3 text-xs text-left space-y-1">
+                <div class="flex justify-between">
+                    <span class="text-gray-500">หมายเลขคำสั่งซื้อ:</span>
+                    <span class="font-mono font-bold text-uniqlo-dark" id="orderNumber">#UQ-202688</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-gray-500">ยอดชำระทั้งหมด:</span>
+                    <span class="font-bold text-uniqlo-red" id="orderTotalAmount">฿0</span>
+                </div>
+            </div>
+            <button onclick="closeCheckoutModal()" class="mt-6 w-full py-2.5 bg-uniqlo-dark text-white text-sm font-medium rounded-full hover:bg-black transition-colors">
+                กลับไปหน้าหลัก
+            </button>
+        </div>
+    </div>
+
+    <!-- Application JavaScript -->
+    <script>
+        // --- 1. SVG Garment Illustration Generator ---
+        // สร้างภาพ SVG เสื้อผ้าและแอ็กเซสซอรีตามประเภทสินค้าและสีที่ผู้ใช้เลือก
+        function getProductSVG(type, fillHex) {
+            // กำหนดสีเส้นขอบให้ตัดกับสีผ้าอย่างเหมาะสม (ถ้าเป็นสีขาวหรืออ่อนมาก ใช้เส้นเทาเข้ม)
+            const isLight = ['#FFFFFF', '#F5F5F0', '#E8E4D9', '#E6E6FA', '#FDF5E6', '#E5E7EB'].includes(fillHex.toUpperCase());
+            const strokeColor = isLight ? '#CBD5E1' : 'rgba(0,0,0,0.18)';
+            const detailColor = isLight ? '#94A3B8' : 'rgba(255,255,255,0.28)';
+
+            switch(type) {
+                case 'tshirt':
+                    return `<svg viewBox="0 0 120 120" class="w-full h-full p-2 drop-shadow-xs transition-transform duration-300 group-hover:scale-105">
+                        <path d="M36 22 L48 22 C50 30 70 30 72 22 L84 22 L106 38 L94 56 L82 48 L82 98 L38 98 L38 48 L26 56 L14 38 Z" fill="${fillHex}" stroke="${strokeColor}" stroke-width="2.5" stroke-linejoin="round"/>
+                        <path d="M48 22 C50 30 70 30 72 22" fill="none" stroke="${detailColor}" stroke-width="2"/>
+                        <line x1="38" y1="92" x2="82" y2="92" stroke="${detailColor}" stroke-width="1.5" stroke-dasharray="2 2"/>
+                    </svg>`;
+                case 'shirt':
+                    return `<svg viewBox="0 0 120 120" class="w-full h-full p-2 drop-shadow-xs transition-transform duration-300 group-hover:scale-105">
+                        <path d="M38 20 L49 16 L60 28 L71 16 L82 20 L104 38 L96 86 L82 86 L82 46 L82 98 L38 98 L38 46 L38 86 L24 86 L16 38 Z" fill="${fillHex}" stroke="${strokeColor}" stroke-width="2.2" stroke-linejoin="round"/>
+                        <path d="M49 16 L55 32 L60 28 L65 32 L71 16" fill="none" stroke="${strokeColor}" stroke-width="2"/>
+                        <line x1="60" y1="28" x2="60" y2="98" stroke="${detailColor}" stroke-width="1.5"/>
+                        <circle cx="60" cy="40" r="1.5" fill="${detailColor}"/>
+                        <circle cx="60" cy="54" r="1.5" fill="${detailColor}"/>
+                        <circle cx="60" cy="68" r="1.5" fill="${detailColor}"/>
+                        <circle cx="60" cy="82" r="1.5" fill="${detailColor}"/>
+                        <rect x="66" y="42" width="10" height="11" rx="1" fill="none" stroke="${detailColor}" stroke-width="1.5"/>
+                    </svg>`;
+                case 'jacket':
+                case 'puffer':
+                    return `<svg viewBox="0 0 120 120" class="w-full h-full p-2 drop-shadow-xs transition-transform duration-300 group-hover:scale-105">
+                        <path d="M42 18 L78 18 L82 26 L104 40 L94 86 L80 86 L78 50 L78 96 L42 96 L42 50 L40 86 L26 86 L16 40 L38 26 Z" fill="${fillHex}" stroke="${strokeColor}" stroke-width="2.5" stroke-linejoin="round"/>
+                        <line x1="60" y1="18" x2="60" y2="96" stroke="${strokeColor}" stroke-width="2"/>
+                        <line x1="42" y1="36" x2="78" y2="36" stroke="${detailColor}" stroke-width="2"/>
+                        <line x1="42" y1="52" x2="78" y2="52" stroke="${detailColor}" stroke-width="2"/>
+                        <line x1="42" y1="68" x2="78" y2="68" stroke="${detailColor}" stroke-width="2"/>
+                        <line x1="42" y1="84" x2="78" y2="84" stroke="${detailColor}" stroke-width="2"/>
+                    </svg>`;
+                case 'sweater':
+                    return `<svg viewBox="0 0 120 120" class="w-full h-full p-2 drop-shadow-xs transition-transform duration-300 group-hover:scale-105">
+                        <path d="M38 20 L82 20 L105 38 L95 86 L82 86 L80 48 L80 96 L40 96 L40 48 L38 86 L25 86 L15 38 Z" fill="${fillHex}" stroke="${strokeColor}" stroke-width="2.5" stroke-linejoin="round"/>
+                        <path d="M45 20 C48 28 72 28 75 20" fill="none" stroke="${detailColor}" stroke-width="3"/>
+                        <rect x="40" y="88" width="40" height="8" fill="none" stroke="${detailColor}" stroke-width="2"/>
+                    </svg>`;
+                case 'pants':
+                case 'jeans':
+                    return `<svg viewBox="0 0 120 120" class="w-full h-full p-2 drop-shadow-xs transition-transform duration-300 group-hover:scale-105">
+                        <path d="M36 18 L84 18 L88 102 L66 102 L60 44 L54 102 L32 102 Z" fill="${fillHex}" stroke="${strokeColor}" stroke-width="2.5" stroke-linejoin="round"/>
+                        <line x1="36" y1="28" x2="84" y2="28" stroke="${detailColor}" stroke-width="2"/>
+                        <line x1="60" y1="18" x2="60" y2="42" stroke="${detailColor}" stroke-width="1.5"/>
+                        <path d="M36 36 C44 36 46 42 46 46" fill="none" stroke="${detailColor}" stroke-width="1.5"/>
+                        <path d="M84 36 C76 36 74 42 74 46" fill="none" stroke="${detailColor}" stroke-width="1.5"/>
+                    </svg>`;
+                case 'dress':
+                    return `<svg viewBox="0 0 120 120" class="w-full h-full p-2 drop-shadow-xs transition-transform duration-300 group-hover:scale-105">
+                        <path d="M44 18 L52 18 C54 26 66 26 68 18 L76 18 L80 44 L94 100 L26 100 L40 44 Z" fill="${fillHex}" stroke="${strokeColor}" stroke-width="2.2" stroke-linejoin="round"/>
+                        <line x1="40" y1="48" x2="80" y2="48" stroke="${detailColor}" stroke-width="2"/>
+                        <path d="M48 48 L38 100 M60 48 L60 100 M72 48 L82 100" stroke="${detailColor}" stroke-width="1.2"/>
+                    </svg>`;
+                case 'skirt':
+                    return `<svg viewBox="0 0 120 120" class="w-full h-full p-2 drop-shadow-xs transition-transform duration-300 group-hover:scale-105">
+                        <path d="M40 24 L80 24 L94 96 L26 96 Z" fill="${fillHex}" stroke="${strokeColor}" stroke-width="2.2" stroke-linejoin="round"/>
+                        <line x1="40" y1="32" x2="80" y2="32" stroke="${detailColor}" stroke-width="2"/>
+                        <path d="M50 32 L42 96 M60 32 L60 96 M70 32 L78 96" stroke="${detailColor}" stroke-width="1.5"/>
+                    </svg>`;
+                case 'bag':
+                    return `<svg viewBox="0 0 120 120" class="w-full h-full p-2 drop-shadow-xs transition-transform duration-300 group-hover:scale-105">
+                        <path d="M18 46 Q60 108 102 46 Q60 66 18 46 Z" fill="${fillHex}" stroke="${strokeColor}" stroke-width="2.5" stroke-linejoin="round"/>
+                        <path d="M22 46 Q60 18 98 46" fill="none" stroke="${strokeColor}" stroke-width="4" stroke-linecap="round"/>
+                        <path d="M36 62 Q60 72 84 62" fill="none" stroke="${detailColor}" stroke-width="1.5" stroke-dasharray="3 2"/>
+                    </svg>`;
+                case 'cap':
+                    return `<svg viewBox="0 0 120 120" class="w-full h-full p-2 drop-shadow-xs transition-transform duration-300 group-hover:scale-105">
+                        <path d="M24 66 C24 34 90 34 90 66 Z" fill="${fillHex}" stroke="${strokeColor}" stroke-width="2.5"/>
+                        <path d="M20 66 L104 72 C104 78 68 82 20 66 Z" fill="${fillHex}" stroke="${strokeColor}" stroke-width="2.5" stroke-linejoin="round"/>
+                        <circle cx="57" cy="40" r="3" fill="${detailColor}"/>
+                    </svg>`;
+                case 'sunglasses':
+                    return `<svg viewBox="0 0 120 120" class="w-full h-full p-2 drop-shadow-xs transition-transform duration-300 group-hover:scale-105">
+                        <path d="M18 48 L48 48 L44 74 C40 78 24 78 22 72 Z" fill="${fillHex}" stroke="${strokeColor}" stroke-width="3" stroke-linejoin="round"/>
+                        <path d="M72 48 L102 48 L98 72 C96 78 80 78 76 74 Z" fill="${fillHex}" stroke="${strokeColor}" stroke-width="3" stroke-linejoin="round"/>
+                        <path d="M48 52 Q60 44 72 52" fill="none" stroke="${strokeColor}" stroke-width="3"/>
+                        <line x1="12" y1="50" x2="18" y2="50" stroke="${strokeColor}" stroke-width="3"/>
+                        <line x1="102" y1="50" x2="108" y2="50" stroke="${strokeColor}" stroke-width="3"/>
+                    </svg>`;
+                case 'belt':
+                    return `<svg viewBox="0 0 120 120" class="w-full h-full p-2 drop-shadow-xs transition-transform duration-300 group-hover:scale-105">
+                        <rect x="16" y="48" width="88" height="22" rx="4" fill="${fillHex}" stroke="${strokeColor}" stroke-width="2.5"/>
+                        <rect x="26" y="42" width="18" height="34" rx="2" fill="none" stroke="#94A3B8" stroke-width="4"/>
+                        <circle cx="62" cy="59" r="2.2" fill="${detailColor}"/>
+                        <circle cx="74" cy="59" r="2.2" fill="${detailColor}"/>
+                        <circle cx="86" cy="59" r="2.2" fill="${detailColor}"/>
+                    </svg>`;
+                default:
+                    return `<svg viewBox="0 0 120 120" class="w-full h-full p-2">
+                        <rect x="28" y="28" width="64" height="64" rx="8" fill="${fillHex}" stroke="${strokeColor}" stroke-width="2"/>
+                    </svg>`;
+            }
+        }
+
+        // --- 2. Product Dataset (20 รายการ) ---
+        const products = [
+            {
+                id: 1,
+                name: "เสื้อยืดคอกลม AIRism Cotton ทรงหลวม",
+                category: "เสื้อผ้าผู้ชาย",
+                tags: ["ขายดี", "AIRism"],
+                description: "ด้านนอกเป็นผ้าคอตตอนเรียบหรู ด้านในเป็นผ้า AIRism สัมผัสเย็นสบาย แห้งเร็ว ไม่อับชื้น",
+                price: 590,
+                svgType: "tshirt",
+                colors: [
+                    { name: "ขาว", hex: "#FFFFFF" },
+                    { name: "ดำ", hex: "#1A1A1A" },
+                    { name: "เทาอ่อน", hex: "#D1D5DB" },
+                    { name: "กรมท่า", hex: "#1E293B" },
+                    { name: "เขียวมะกอก", hex: "#556B2F" }
+                ],
+                sizes: ["S", "M", "L", "XL"]
+            },
+            {
+                id: 2,
+                name: "เสื้อเชิ้ตผ้าลินินพรีเมียม แขนยาว",
+                category: "เสื้อผ้าผู้ชาย",
+                tags: ["สินค้าใหม่", "100% Linen"],
+                description: "ตัดเย็บจากผ้าลินินยุโรป 100% ระบายอากาศดีเยี่ยม ให้ลุคดูดีเป็นธรรมชาติทั้งวันทำงานและวันหยุด",
+                price: 1290,
+                svgType: "shirt",
+                colors: [
+                    { name: "ขาว", hex: "#FFFFFF" },
+                    { name: "ฟ้าอ่อน", hex: "#93C5FD" },
+                    { name: "เบจ", hex: "#D6C7B2" },
+                    { name: "กรมท่า", hex: "#1E3A8A" }
+                ],
+                sizes: ["S", "M", "L", "XL"]
+            },
+            {
+                id: 3,
+                name: "กางเกงยีนส์ Selvedge ทรงตรง",
+                category: "เสื้อผ้าผู้ชาย",
+                tags: ["ขายดี", "Stretch"],
+                description: "เดนิมริมแดงแท้ผสานผ้ายืดหยุ่นเล็กน้อยเพื่อความคล่องตัว ทรงตรงคลาสสิกแมตช์ง่าย",
+                price: 1490,
+                svgType: "jeans",
+                colors: [
+                    { name: "กรมท่าเข้ม", hex: "#1E293B" },
+                    { name: "ดำ", hex: "#171717" },
+                    { name: "น้ำเงินกลาง", hex: "#3B82F6" }
+                ],
+                sizes: ["S", "M", "L", "XL"]
+            },
+            {
+                id: 4,
+                name: "เสื้อแจ็คเก็ต Ultra Light Down",
+                category: "เสื้อผ้าผู้ชาย",
+                tags: ["น้ำหนักเบา", "กันละอองน้ำ"],
+                description: "เสื้อกันหนาวขนเป็ดน้ำหนักเบาเป็นพิเศษ พับเก็บใส่ถุงพกพาสะดวก พร้อมเคลือบสารกันละอองน้ำ",
+                price: 2490,
+                svgType: "puffer",
+                colors: [
+                    { name: "ดำ", hex: "#1A1A1A" },
+                    { name: "เขียวมะกอก", hex: "#4B5320" },
+                    { name: "กรมท่า", hex: "#172554" },
+                    { name: "เทาเข้ม", hex: "#4B5563" }
+                ],
+                sizes: ["S", "M", "L", "XL"]
+            },
+            {
+                id: 5,
+                name: "กางเกงชิโน่ ทรงสลิมฟิต",
+                category: "เสื้อผ้าผู้ชาย",
+                tags: ["ขายดี", "ยืดหยุ่น"],
+                description: "เนื้อผ้าคอตตอนทวิลเรียบเนียน ยืดหยุ่นได้ทุกท่วงท่า ซักแล้วแทบไม่ต้องรีด",
+                price: 1290,
+                svgType: "pants",
+                colors: [
+                    { name: "สีกากี", hex: "#C3B091" },
+                    { name: "ดำ", hex: "#1A1A1A" },
+                    { name: "กรมท่า", hex: "#1E293B" },
+                    { name: "เขียวขี้ม้า", hex: "#5F6B52" }
+                ],
+                sizes: ["S", "M", "L", "XL"]
+            },
+            {
+                id: 6,
+                name: "เสื้อฮีทเทคคอกลม แขนยาว (HEATTECH)",
+                category: "เสื้อผ้าผู้ชาย",
+                tags: ["HEATTECH", "ขายดี"],
+                description: "เสื้อตัวในที่ช่วยกักเก็บความร้อนและดูดซับความชื้น เนื้อผ้าบางเบา สวมซ้อนได้โดยไม่เทอะทะ",
+                price: 590,
+                svgType: "sweater",
+                colors: [
+                    { name: "ดำ", hex: "#1A1A1A" },
+                    { name: "ขาว", hex: "#FFFFFF" },
+                    { name: "เทาเข้ม", hex: "#52525B" }
+                ],
+                sizes: ["S", "M", "L", "XL"]
+            },
+            {
+                id: 7,
+                name: "เสื้อโปโล DRY Pique แขนสั้น",
+                category: "เสื้อผ้าผู้ชาย",
+                tags: ["AIRism", "DRY"],
+                description: "เสื้อโปโลผ้าปิเก้เทคโนโลยี DRY แห้งเร็ว ระบายเหงื่อได้ดี ให้ลุคสมาร์ทแคชชวล",
+                price: 790,
+                svgType: "shirt",
+                colors: [
+                    { name: "ขาว", hex: "#FFFFFF" },
+                    { name: "กรมท่า", hex: "#1E293B" },
+                    { name: "แดงเข้ม", hex: "#991B1B" },
+                    { name: "เทา", hex: "#9CA3AF" }
+                ],
+                sizes: ["S", "M", "L", "XL"]
+            },
+            {
+                id: 8,
+                name: "เสื้อยืด Supima Cotton คอกลม",
+                category: "เสื้อผ้าผู้หญิง",
+                tags: ["ขายดี", "Supima"],
+                description: "ผลิตจากฝ้ายซูพิมา 100% สัมผัสนุ่มลื่น เงางามอย่างเป็นธรรมชาติ คงรูปสวยหลังซัก",
+                price: 490,
+                svgType: "tshirt",
+                colors: [
+                    { name: "ขาว", hex: "#FFFFFF" },
+                    { name: "ดำ", hex: "#1A1A1A" },
+                    { name: "ชมพูอ่อน", hex: "#FBCFE8" },
+                    { name: "เบจ", hex: "#E5D3B3" }
+                ],
+                sizes: ["S", "M", "L", "XL"]
+            },
+            {
+                id: 9,
+                name: "เสื้อเชิ้ตเรยอน แขนยาว ไม่ต้องรีด",
+                category: "เสื้อผ้าผู้หญิง",
+                tags: ["ดูแลรักษาง่าย", "ขายดี"],
+                description: "เนื้อผ้าเรยอนทิ้งตัวสวย พลิ้วไหวเบาๆ ใส่ทำงานหรือออกงานได้อย่างมั่นใจ ยับยาก",
+                price: 990,
+                svgType: "shirt",
+                colors: [
+                    { name: "ขาว", hex: "#FFFFFF" },
+                    { name: "ดำ", hex: "#1A1A1A" },
+                    { name: "ฟ้าพาสเทล", hex: "#BFDBFE" },
+                    { name: "ชมพูตุ่น", hex: "#E8C5C5" }
+                ],
+                sizes: ["S", "M", "L", "XL"]
+            },
+            {
+                id: 10,
+                name: "กางเกงจับจีบทรงกว้าง (Wide Pleated Pants)",
+                category: "เสื้อผ้าผู้หญิง",
+                tags: ["สินค้าใหม่", "ขายดี"],
+                description: "กางเกงเอวสูงจับจีบหน้า ช่วยเสริมบุคลิกให้ดูขายาวเพรียว ใส่สบายตลอดวัน",
+                price: 1290,
+                svgType: "pants",
+                colors: [
+                    { name: "เทาเข้ม", hex: "#4B5563" },
+                    { name: "ดำ", hex: "#1A1A1A" },
+                    { name: "ครีม", hex: "#F5F5F0" },
+                    { name: "น้ำตาล", hex: "#78350F" }
+                ],
+                sizes: ["S", "M", "L", "XL"]
+            },
+            {
+                id: 11,
+                name: "เสื้อคาร์ดิแกนป้องกันรังสียูวี (UV Protection)",
+                category: "เสื้อผ้าผู้หญิง",
+                tags: ["UV Protection", "UPF40"],
+                description: "เสื้อคลุมผ้าถักเนื้อนุ่ม ช่วยปกป้องผิวจากรังสียูวีได้ถึง 90% พับเก็บใส่กระเป๋าได้ง่าย",
+                price: 990,
+                svgType: "sweater",
+                colors: [
+                    { name: "แดง Uniqlo", hex: "#DC2626" },
+                    { name: "ดำ", hex: "#1A1A1A" },
+                    { name: "ขาวออฟไวท์", hex: "#F5F5F0" },
+                    { name: "เหลืองมัสตาร์ด", hex: "#EAB308" }
+                ],
+                sizes: ["S", "M", "L", "XL"]
+            },
+            {
+                id: 12,
+                name: "ชุดเดรสผ้าคอตตอนจับจีบ แขนกุด",
+                category: "เสื้อผ้าผู้หญิง",
+                tags: ["สินค้าใหม่", "Cotton 100%"],
+                description: "เดรสทรงเอพลิ้วไหว มีกระเป๋าข้าง สวมใส่ง่ายในวันอากาศร้อน เย็นสบายไม่อึดอัด",
+                price: 1490,
+                svgType: "dress",
+                colors: [
+                    { name: "ดำ", hex: "#1A1A1A" },
+                    { name: "เขียวมะกอก", hex: "#556B2F" },
+                    { name: "ฟ้าคราม", hex: "#2563EB" }
+                ],
+                sizes: ["S", "M", "L", "XL"]
+            },
+            {
+                id: 13,
+                name: "กระโปรงซาติน ทรงยาว",
+                category: "เสื้อผ้าผู้หญิง",
+                tags: ["สินค้าใหม่", "Elegant"],
+                description: "เนื้อผ้าซาตินเงางามระดับพรีเมียม ขอบเอวยางยืดด้านในใส่สบาย แมตช์ได้ทั้งลุคทำงานและลำลอง",
+                price: 1290,
+                svgType: "skirt",
+                colors: [
+                    { name: "ดำ", hex: "#1A1A1A" },
+                    { name: "แชมเปญ", hex: "#E8E4D9" },
+                    { name: "กรมท่า", hex: "#1E293B" }
+                ],
+                sizes: ["S", "M", "L", "XL"]
+            },
+            {
+                id: 14,
+                name: "เสื้อยืด AIRism Cotton สำหรับเด็ก",
+                category: "เสื้อผ้าเด็ก",
+                tags: ["AIRism", "ขายดี"],
+                description: "นุ่มสบาย ระบายอากาศได้ดีเยี่ยม เหมาะสำหรับเด็กๆ ที่ชอบเคลื่อนไหวและทำกิจกรรมกลางแจ้ง",
+                price: 390,
+                svgType: "tshirt",
+                colors: [
+                    { name: "ขาว", hex: "#FFFFFF" },
+                    { name: "ฟ้าสดใส", hex: "#38BDF8" },
+                    { name: "เหลือง", hex: "#FACC15" },
+                    { name: "แดง", hex: "#EF4444" }
+                ],
+                sizes: ["S", "M", "L", "XL"]
+            },
+            {
+                id: 15,
+                name: "กางเกงขาสั้น DRY Stretch สำหรับเด็ก",
+                category: "เสื้อผ้าเด็ก",
+                tags: ["DRY", "ยืดหยุ่น"],
+                description: "แห้งเร็วเมื่อซักหรือเหงื่อออก ยืดหยุ่นสูง เอวยางยืดมีเชือกปรับขนาดได้",
+                price: 490,
+                svgType: "pants",
+                colors: [
+                    { name: "กรมท่า", hex: "#1E3A8A" },
+                    { name: "เทาอ่อน", hex: "#D1D5DB" },
+                    { name: "เขียว", hex: "#16A34A" }
+                ],
+                sizes: ["S", "M", "L", "XL"]
+            },
+            {
+                id: 16,
+                name: "เสื้อแจ็คเก็ตพาร์กากันยูวี พับได้ (Kids)",
+                category: "เสื้อผ้าเด็ก",
+                tags: ["UV Protection", "กันละอองน้ำ"],
+                description: "เสื้อกันลมน้ำหนักเบาสำหรับเด็ก ป้องกันรังสียูวีและละอองน้ำ พกพาไปโรงเรียนได้สะดวก",
+                price: 790,
+                svgType: "jacket",
+                colors: [
+                    { name: "เหลือง", hex: "#F59E0B" },
+                    { name: "ชมพู", hex: "#F472B6" },
+                    { name: "น้ำเงิน", hex: "#2563EB" }
+                ],
+                sizes: ["S", "M", "L", "XL"]
+            },
+            {
+                id: 17,
+                name: "กระเป๋าสะพายข้างทรงมินิ (Round Mini Shoulder Bag)",
+                category: "แอ็กเซสซอรี",
+                tags: ["ขายดีอันดับ 1", "กันละอองน้ำ"],
+                description: "กระเป๋าใบโปรดที่จุของได้มากกว่าที่คิด เข้ากับรูปทรงร่างกาย สะพายได้ทุกโอกาส",
+                price: 590,
+                svgType: "bag",
+                colors: [
+                    { name: "ดำ", hex: "#1A1A1A" },
+                    { name: "ขาวออฟไวท์", hex: "#F5F5F0" },
+                    { name: "แดง Uniqlo", hex: "#DC2626" },
+                    { name: "เขียวมะกอก", hex: "#556B2F" },
+                    { name: "เบจ", hex: "#D6C7B2" }
+                ],
+                sizes: ["S", "M", "L", "XL"]
+            },
+            {
+                id: 18,
+                name: "หมวกแก๊ปผ้าคอตตอนทวิล UV Protection",
+                category: "แอ็กเซสซอรี",
+                tags: ["UV Protection", "Cotton"],
+                description: "หมวกแก๊ปทรงสวย ปรับขนาดด้านหลังได้ ช่วยบังแดดและเพิ่มสไตล์มินิมอลให้กับการแต่งตัว",
+                price: 590,
+                svgType: "cap",
+                colors: [
+                    { name: "ดำ", hex: "#1A1A1A" },
+                    { name: "เบจ", hex: "#D6C7B2" },
+                    { name: "กรมท่า", hex: "#1E293B" },
+                    { name: "ขาว", hex: "#FFFFFF" }
+                ],
+                sizes: ["S", "M", "L", "XL"]
+            },
+            {
+                id: 19,
+                name: "แว่นตากันแดดทรง Wellington",
+                category: "แอ็กเซสซอรี",
+                tags: ["UV400", "ลดแสงสีฟ้า"],
+                description: "เลนส์ช่วยป้องกันรังสี UV400 และตัดแสงสีฟ้า 15% กรอบน้ำหนักเบาสวมใส่สบาย",
+                price: 590,
+                svgType: "sunglasses",
+                colors: [
+                    { name: "ดำด้าน", hex: "#1A1A1A" },
+                    { name: "น้ำตาลกระ", hex: "#5C4033" },
+                    { name: "เทาใส", hex: "#9CA3AF" }
+                ],
+                sizes: ["S", "M", "L", "XL"]
+            },
+            {
+                id: 20,
+                name: "เข็มขัดหนังอิตาลีแท้ (Italian Leather Belt)",
+                category: "แอ็กเซสซอรี",
+                tags: ["Genuine Leather", "คลาสสิก"],
+                description: "ผลิตจากหนังอิตาลีแท้คุณภาพสูง ยิ่งใช้ยิ่งนุ่มและเงางาม เหมาะกับทั้งกางเกงสแล็คและยีนส์",
+                price: 990,
+                svgType: "belt",
+                colors: [
+                    { name: "ดำ", hex: "#1A1A1A" },
+                    { name: "น้ำตาลเข้ม", hex: "#4A2E19" },
+                    { name: "น้ำตาลอ่อน", hex: "#92400E" }
+                ],
+                sizes: ["S", "M", "L", "XL"]
+            }
+        ];
+
+        // --- 3. Application State ---
+        let state = {
+            category: "ทั้งหมด",
+            searchQuery: "",
+            // เก็บสีและไซส์ที่ผู้ใช้เลือกไว้ในแต่ละรายการสินค้า (productId -> { colorIndex, size })
+            selections: {},
+            cart: [] // Array of { key, id, name, price, colorName, colorHex, size, svgType, qty }
+        };
+
+        // Initialize default selections (color index 0, size 'M')
+        products.forEach(p => {
+            state.selections[p.id] = {
+                colorIndex: 0,
+                size: 'M'
+            };
+        });
+
+        // --- 4. Render Product List (List View) ---
+        function renderProducts() {
+            const listContainer = document.getElementById('productList');
+            const emptyState = document.getElementById('emptyState');
+            const productCountEl = document.getElementById('productCount');
+            const categoryTitleEl = document.getElementById('currentCategoryTitle');
+
+            // Filter logic
+            const query = state.searchQuery.trim().toLowerCase();
+            const filtered = products.filter(p => {
+                const matchCategory = state.category === "ทั้งหมด" || p.category === state.category;
+                const matchSearch = !query || 
+                    p.name.toLowerCase().includes(query) || 
+                    p.description.toLowerCase().includes(query) ||
+                    p.tags.some(t => t.toLowerCase().includes(query)) ||
+                    p.category.toLowerCase().includes(query);
+                return matchCategory && matchSearch;
+            });
+
+            // Update header count & title
+            productCountEl.textContent = filtered.length;
+            categoryTitleEl.textContent = state.category === "ทั้งหมด" ? "รายการสินค้าทั้งหมด" : state.category;
+
+            if (filtered.length === 0) {
+                listContainer.innerHTML = '';
+                listContainer.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            listContainer.classList.remove('hidden');
+            emptyState.classList.add('hidden');
+
+            // Generate HTML for List View rows
+            listContainer.innerHTML = filtered.map(p => {
+                const sel = state.selections[p.id];
+                const activeColor = p.colors[sel.colorIndex];
+                const tagsHtml = p.tags.map(tag => {
+                    const isHot = tag.includes('ขายดี') || tag.includes('HEATTECH');
+                    const isNew = tag.includes('สินค้าใหม่');
+                    let badgeStyle = 'bg-gray-100 text-gray-700';
+                    if (isHot) badgeStyle = 'bg-red-50 text-uniqlo-red border border-red-100';
+                    if (isNew) badgeStyle = 'bg-uniqlo-dark text-white';
+                    return `<span class="text-[11px] font-medium px-2 py-0.5 rounded ${badgeStyle}">${tag}</span>`;
+                }).join('');
+
+                const colorSwatchesHtml = p.colors.map((c, idx) => {
+                    const isSelected = idx === sel.colorIndex;
+                    return `
+                        <button 
+                            onclick="selectColor(${p.id}, ${idx})"
+                            title="${c.name}"
+                            class="w-6 h-6 rounded-full flex items-center justify-center transition-all ${isSelected ? 'ring-2 ring-offset-2 ring-uniqlo-dark scale-110' : 'hover:scale-110 ring-1 ring-gray-300'}"
+                            aria-label="เลือกสี ${c.name}"
+                        >
+                            <span class="w-full h-full rounded-full border border-black/10" style="background-color: ${c.hex};"></span>
+                        </button>
+                    `;
+                }).join('');
+
+                const sizeButtonsHtml = p.sizes.map(sz => {
+                    const isSelected = sz === sel.size;
+                    return `
+                        <button 
+                            onclick="selectSize(${p.id}, '${sz}')"
+                            class="min-w-[38px] h-8 px-2 text-xs font-semibold rounded border transition-colors ${isSelected ? 'bg-uniqlo-dark text-white border-uniqlo-dark' : 'bg-white text-uniqlo-dark border-gray-300 hover:border-uniqlo-dark'}"
+                        >
+                            ${sz}
+                        </button>
+                    `;
+                }).join('');
+
+                return `
+                    <article class="group py-5 sm:py-6 flex flex-col md:flex-row md:items-center gap-4 sm:gap-6 transition-colors hover:bg-gray-50/60 -mx-4 px-4 sm:mx-0 sm:px-3 rounded-xl">
+                        <!-- Product Image (SVG Garment Card) -->
+                        <div class="w-full md:w-36 lg:w-40 h-44 md:h-36 lg:h-40 shrink-0 bg-uniqlo-gray rounded-xl flex items-center justify-center relative overflow-hidden border border-gray-100">
+                            <span class="absolute top-2.5 left-2.5 text-[10px] font-bold text-gray-400 tracking-wider uppercase">#${String(p.id).padStart(2, '0')}</span>
+                            <div id="svg-container-${p.id}" class="w-32 h-32 md:w-28 md:h-28 lg:w-32 lg:h-32">
+                                ${getProductSVG(p.svgType, activeColor.hex)}
+                            </div>
+                        </div>
+
+                        <!-- Product Details (Middle) -->
+                        <div class="flex-1 min-w-0">
+                            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                                <span class="text-xs font-medium text-uniqlo-textMuted">${p.category}</span>
+                                <span class="text-gray-300">•</span>
+                                ${tagsHtml}
+                            </div>
+
+                            <h2 class="text-base sm:text-lg font-bold text-uniqlo-dark leading-snug">
+                                ${p.name}
+                            </h2>
+                            <p class="text-xs sm:text-sm text-uniqlo-textMuted mt-1 line-clamp-2 max-w-2xl">
+                                ${p.description}
+                            </p>
+
+                            <!-- Selectors Row: Color & Size -->
+                            <div class="mt-4 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-8">
+                                <!-- Colors -->
+                                <div class="flex items-center gap-3">
+                                    <span class="text-xs text-uniqlo-textMuted w-10 sm:w-auto">สี: <strong class="text-uniqlo-dark font-medium" id="color-name-${p.id}">${activeColor.name}</strong></span>
+                                    <div class="flex items-center gap-2">
+                                        ${colorSwatchesHtml}
+                                    </div>
+                                </div>
+                                <!-- Sizes -->
+                                <div class="flex items-center gap-2.5">
+                                    <span class="text-xs text-uniqlo-textMuted">ไซส์:</span>
+                                    <div class="flex items-center gap-1.5">
+                                        ${sizeButtonsHtml}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Price & Action Button (Right) -->
+                        <div class="flex flex-row md:flex-col items-center md:items-end justify-between gap-4 pt-3 md:pt-0 border-t md:border-t-0 border-gray-100 md:min-w-[160px] shrink-0">
+                            <div class="text-left md:text-right">
+                                <div class="text-xs text-uniqlo-textMuted hidden md:block">ราคา</div>
+                                <div class="text-xl sm:text-2xl font-bold text-uniqlo-dark tracking-tight">
+                                    ฿${p.price.toLocaleString('th-TH')}
+                                </div>
+                            </div>
+                            <button 
+                                onclick="addToCart(${p.id})"
+                                class="px-5 py-2.5 bg-uniqlo-dark hover:bg-uniqlo-red text-white text-sm font-semibold rounded-full transition-colors flex items-center gap-2 shadow-xs active:scale-95"
+                            >
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                                </svg>
+                                <span>เพิ่มลงตะกร้า</span>
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        // --- 5. Interactive Selection Handlers ---
+        function selectColor(productId, colorIndex) {
+            state.selections[productId].colorIndex = colorIndex;
+            renderProducts(); // Re-render to update active ring & SVG garment color smoothly
+        }
+
+        function selectSize(productId, size) {
+            state.selections[productId].size = size;
+            renderProducts();
+        }
+
+        // --- 6. Category & Search Listeners ---
+        document.querySelectorAll('.category-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Update button UI
+                document.querySelectorAll('.category-btn').forEach(b => {
+                    b.classList.remove('active', 'border-uniqlo-dark', 'text-uniqlo-dark');
+                    b.classList.add('border-transparent', 'text-gray-500');
+                });
+                btn.classList.add('active', 'border-uniqlo-dark', 'text-uniqlo-dark');
+                btn.classList.remove('border-transparent', 'text-gray-500');
+
+                // Update state & render
+                state.category = btn.dataset.category;
+                renderProducts();
+            });
+        });
+
+        function handleSearch(val) {
+            state.searchQuery = val;
+            document.getElementById('searchInputDesktop').value = val;
+            document.getElementById('searchInputMobile').value = val;
+
+            const hasText = val.length > 0;
+            document.getElementById('clearSearchDesktop').classList.toggle('hidden', !hasText);
+            document.getElementById('clearSearchMobile').classList.toggle('hidden', !hasText);
+
+            renderProducts();
+        }
+
+        document.getElementById('searchInputDesktop').addEventListener('input', (e) => handleSearch(e.target.value));
+        document.getElementById('searchInputMobile').addEventListener('input', (e) => handleSearch(e.target.value));
+        document.getElementById('clearSearchDesktop').addEventListener('click', () => handleSearch(''));
+        document.getElementById('clearSearchMobile').addEventListener('click', () => handleSearch(''));
+
+        function resetFilters(e) {
+            if (e) e.preventDefault();
+            state.category = "ทั้งหมด";
+            handleSearch('');
+            document.querySelectorAll('.category-btn').forEach(b => {
+                const isAll = b.dataset.category === "ทั้งหมด";
+                b.classList.toggle('active', isAll);
+                b.classList.toggle('border-uniqlo-dark', isAll);
+                b.classList.toggle('text-uniqlo-dark', isAll);
+                b.classList.toggle('border-transparent', !isAll);
+                b.classList.toggle('text-gray-500', !isAll);
+            });
+            renderProducts();
+        }
+
+        // --- 7. Shopping Cart Logic ---
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const sel = state.selections[productId];
+            const color = product.colors[sel.colorIndex];
+            const itemKey = `${productId}-${color.name}-${sel.size}`;
+
+            const existingItem = state.cart.find(item => item.key === itemKey);
+            if (existingItem) {
+                existingItem.qty += 1;
+            } else {
+                state.cart.push({
+                    key: itemKey,
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    colorName: color.name,
+                    colorHex: color.hex,
+                    size: sel.size,
+                    svgType: product.svgType,
+                    qty: 1
+                });
+            }
+
+            updateCartUI();
+            showToast(`เพิ่ม "${product.name}" (${color.name}, ${sel.size}) ลงตะกร้าแล้ว`);
+        }
+
+        function updateCartQty(itemKey, delta) {
+            const itemIndex = state.cart.findIndex(item => item.key === itemKey);
+            if (itemIndex === -1) return;
+
+            state.cart[itemIndex].qty += delta;
+            if (state.cart[itemIndex].qty <= 0) {
+                state.cart.splice(itemIndex, 1);
+            }
+            updateCartUI();
+        }
+
+        function removeFromCart(itemKey) {
+            state.cart = state.cart.filter(item => item.key !== itemKey);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const totalQty = state.cart.reduce((sum, item) => sum + item.qty, 0);
+            const subtotal = state.cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            // Header badge
+            const badge = document.getElementById('cartBadge');
+            badge.textContent = totalQty;
+            if (totalQty > 0) {
+                badge.classList.remove('scale-0');
+                badge.classList.add('scale-100');
+            } else {
+                badge.classList.remove('scale-100');
+                badge.classList.add('scale-0');
+            }
+
+            // Drawer count
+            document.getElementById('cartDrawerCount').textContent = `(${totalQty})`;
+
+            const container = document.getElementById('cartItemsContainer');
+            const emptyState = document.getElementById('cartEmptyState');
+            const footer = document.getElementById('cartFooter');
+
+            if (state.cart.length === 0) {
+                container.classList.add('hidden');
+                footer.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            container.classList.remove('hidden');
+            footer.classList.remove('hidden');
+
+            container.innerHTML = state.cart.map(item => `
+                <div class="py-4 flex gap-4">
+                    <div class="w-20 h-20 bg-uniqlo-gray rounded-lg flex items-center justify-center shrink-0 border border-gray-100">
+                        <div class="w-16 h-16">
+                            ${getProductSVG(item.svgType, item.colorHex)}
+                        </div>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex justify-between items-start gap-2">
+                            <h4 class="text-sm font-bold text-uniqlo-dark leading-snug line-clamp-2">${item.name}</h4>
+                            <button onclick="removeFromCart('${item.key}')" class="text-gray-400 hover:text-uniqlo-red p-1 -mr-1 transition-colors" title="ลบรายการนี้">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                            </button>
+                        </div>
+                        <div class="text-xs text-uniqlo-textMuted mt-1">
+                            สี: ${item.colorName} | ไซส์: ${item.size}
+                        </div>
+                        <div class="flex items-center justify-between mt-3">
+                            <div class="flex items-center border border-gray-300 rounded-full overflow-hidden">
+                                <button onclick="updateCartQty('${item.key}', -1)" class="w-7 h-7 flex items-center justify-center text-gray-600 hover:bg-gray-100 text-sm font-bold">-</button>
+                                <span class="w-8 text-center text-xs font-semibold">${item.qty}</span>
+                                <button onclick="updateCartQty('${item.key}', 1)" class="w-7 h-7 flex items-center justify-center text-gray-600 hover:bg-gray-100 text-sm font-bold">+</button>
+                            </div>
+                            <div class="text-sm font-bold text-uniqlo-dark">
+                                ฿${(item.price * item.qty).toLocaleString('th-TH')}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            // Update totals (Free shipping for all orders in demo or >= 1500)
+            const shippingCost = subtotal >= 1500 ? 0 : 0; 
+            document.getElementById('cartSubtotal').textContent = `฿${subtotal.toLocaleString('th-TH')}`;
+            document.getElementById('cartShipping').textContent = shippingCost === 0 ? 'ฟรี' : `฿${shippingCost}`;
+            document.getElementById('cartTotal').textContent = `฿${(subtotal + shippingCost).toLocaleString('th-TH')}`;
+        }
+
+        // --- 8. Drawer & Modal Controls ---
+        function openCart() {
+            const overlay = document.getElementById('cartOverlay');
+            const drawer = document.getElementById('cartDrawer');
+            overlay.classList.remove('hidden');
+            setTimeout(() => {
+                overlay.classList.remove('opacity-0');
+                drawer.classList.remove('translate-x-full');
+            }, 10);
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCart() {
+            const overlay = document.getElementById('cartOverlay');
+            const drawer = document.getElementById('cartDrawer');
+            overlay.classList.add('opacity-0');
+            drawer.classList.add('translate-x-full');
+            setTimeout(() => {
+                overlay.classList.add('hidden');
+                document.body.style.overflow = '';
+            }, 300);
+        }
+
+        function checkout() {
+            const total = state.cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const randomOrder = 'UQ-' + Math.floor(100000 + Math.random() * 900000);
+            document.getElementById('orderNumber').textContent = '#' + randomOrder;
+            document.getElementById('orderTotalAmount').textContent = `฿${total.toLocaleString('th-TH')}`;
+
+            closeCart();
+            const modal = document.getElementById('checkoutModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            // Clear cart
+            state.cart = [];
+            updateCartUI();
+        }
+
+        function closeCheckoutModal() {
+            const modal = document.getElementById('checkoutModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = msg;
+            toast.classList.remove('opacity-0', 'translate-y-4');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-4');
+            }, 2500);
+        }
+
+        // Initial Render
+        renderProducts();
+        updateCartUI();
+    </script>
+</body>
+</html>
